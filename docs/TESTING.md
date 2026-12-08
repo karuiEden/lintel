@@ -117,6 +117,13 @@ dbus-run-session -- gnome-shell-test-tool --headless \
   tools/notification-center-smoke.js
 ```
 
+## Popup appearance
+
+With the system dark style selected, the System, Wi-Fi and battery menus should
+use dark surfaces with legible light text. Switching the system appearance to
+light must update menus without restarting Shell. Run the focused headless test
+with the command above, replacing the script with `tools/theme-smoke.js`.
+
 ## What a failure looks like
 
 - Windows overlapping the panel → something touched struts (should never happen).

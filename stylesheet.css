@@ -319,6 +319,60 @@
     font-size: 8.25pt;
 }
 
+/* Popup actors live under uiGroup, outside the panel. */
+.lintel-dark-popups .lintel-system-menu-content {
+    color: #f5f5f7;
+    background-color: rgba(35, 41, 48, 0.94);
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item {
+    color: #f5f5f7;
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:hover,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:selected,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:focus,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:active,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:checked {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:active:hover,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:checked:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-item:insensitive {
+    color: rgba(255, 255, 255, 0.40);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-icon,
+.lintel-dark-popups .lintel-system-menu-content .popup-menu-arrow,
+.lintel-dark-popups .lintel-battery-summary-icon,
+.lintel-dark-popups .lintel-battery-summary-percentage {
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.lintel-dark-popups .lintel-status-section-title,
+.lintel-dark-popups .lintel-status-empty,
+.lintel-dark-popups .lintel-wifi-secure-icon,
+.lintel-dark-popups .lintel-battery-summary-status,
+.lintel-dark-popups .lintel-battery-summary-time,
+.lintel-dark-popups .lintel-status-menu-content .lintel-battery-source {
+    color: rgba(255, 255, 255, 0.70);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-separator-menu-item
+    .popup-separator-menu-item-separator {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.lintel-dark-popups .lintel-system-menu-content .popup-sub-menu {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
 /* ── macOS Tahoe Control Center ───────────────────────────────────────── */
 
 /* Remove the GNOME callout triangle. There is no backdrop blur: BoxPointer

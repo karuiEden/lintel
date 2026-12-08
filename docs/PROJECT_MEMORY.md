@@ -102,6 +102,9 @@
 
 ## Dynamic stylesheet
 
+- System, Wi-Fi and battery popups live under `uiGroup`, not the panel. The
+  theme manager toggles `lintel-dark-popups` there in response to the desktop
+  color scheme and removes it on disable; popup CSS is scoped under that class.
 - The generated sheet is loaded into the whole Shell theme, not scoped to the
   panel: a setting value containing `}` escapes `#panel.lintel` and styles any
   actor. Only validated values (`src/cssValues.js`) may be interpolated; free

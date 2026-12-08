@@ -24,6 +24,7 @@ import {sanitizeFontFamily, sanitizeFontWeight} from './cssValues.js';
 
 const FILE_NAME = 'lintel-dynamic.css';
 const OVERVIEW_CLASS = 'lintel-overview-transparent';
+const DARK_POPUPS_CLASS = 'lintel-dark-popups';
 const CONTRAST_SAMPLE_FRACTIONS = [0.08, 0.20, 0.34, 0.50, 0.66, 0.80, 0.92];
 const DARK_TEXT_THRESHOLD = 0.18;
 const CONTRAST_HYSTERESIS = 0.035;
@@ -74,6 +75,7 @@ export class ThemeManager {
         this._desktop = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
         this._desktopId = this._desktop.connect(
             'changed::color-scheme', () => {
+                this._syncPopupAppearance();
                 this._rebuild();
                 this.requestContrastUpdate();
             });
@@ -112,6 +114,7 @@ export class ThemeManager {
         GLib.mkdir_with_parents(dir, 0o755);
         this._file = Gio.File.new_for_path(GLib.build_filenamev([dir, FILE_NAME]));
 
+        this._syncPopupAppearance();
         this._rebuild();
         this._setOverview(Main.overview.visible);
         this.requestContrastUpdate(250);
@@ -391,6 +394,14 @@ export class ThemeManager {
         }
     }
 
+    _syncPopupAppearance() {
+        const group = Main.layoutManager.uiGroup;
+        if (this._isDark())
+            group.add_style_class_name(DARK_POPUPS_CLASS);
+        else
+            group.remove_style_class_name(DARK_POPUPS_CLASS);
+    }
+
     // ---- Overview -----------------------------------------------------------
 
     _setOverview(showing) {
@@ -455,6 +466,7 @@ export class ThemeManager {
         }
 
         Main.panel?.remove_style_class_name(OVERVIEW_CLASS);
+        Main.layoutManager.uiGroup.remove_style_class_name(DARK_POPUPS_CLASS);
 
         const theme = this._themeContext?.get_theme();
         if (this._loaded && theme && this._file) {
