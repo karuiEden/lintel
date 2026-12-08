@@ -206,7 +206,7 @@ class ControlCenter extends PanelMenu.Button {
         this.menu.box.add_style_class_name('lintel-cc-popup');
 
         const content = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-cc-content',
         });
 
@@ -314,7 +314,7 @@ class ControlCenter extends PanelMenu.Button {
         this._grid = new CCGrid();
         content.add_child(this._grid);
         this._sliderBox = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-cc-sliders',
         });
         content.add_child(this._sliderBox);
@@ -415,7 +415,7 @@ class ControlCenter extends PanelMenu.Button {
         content.add_child(this._toolbar);
 
         this._gallery = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-cc-gallery',
             visible: false,
         });

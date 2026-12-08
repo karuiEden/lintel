@@ -64,7 +64,7 @@ class LintelBatteryMenu extends PanelMenu.Button {
         summary.add_child(this._summaryIcon);
 
         const labels = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-battery-summary-labels',
             x_expand: true,
             y_align: Clutter.ActorAlign.CENTER,

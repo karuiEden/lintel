@@ -1,5 +1,11 @@
 # Project Memory
 
+## GNOME 51 compatibility
+
+- GNOME Shell 51 removes the `vertical` property from `St.BoxLayout`. Use
+  `orientation: Clutter.Orientation.VERTICAL` for vertical layouts instead;
+  an unsupported property prevents the extension from enabling.
+
 ## Notification Center
 
 - GNOME Shell 50's `MessageGroupExpanderLayout` allocates collapsed messages

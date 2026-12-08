@@ -42,7 +42,7 @@ class CCTile extends St.Button {
         // macOS Tahoe: icon on the left, title/status left-aligned right beside
         // it (not centred in the capsule).
         this._labels = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
             x_align: Clutter.ActorAlign.START,
             y_align: Clutter.ActorAlign.CENTER,
@@ -118,7 +118,7 @@ export const CCMediaCard = GObject.registerClass({
 class CCMediaCard extends St.BoxLayout {
     _init(styleClass = 'lintel-cc-media') {
         super._init({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: styleClass,
             accessible_name: _('Now Playing'),
             x_expand: true,
@@ -138,7 +138,7 @@ class CCMediaCard extends St.BoxLayout {
         header.add_child(this._artwork);
 
         const metadata = new St.BoxLayout({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-cc-media-metadata',
             x_expand: true,
             x_align: Clutter.ActorAlign.START,
@@ -232,7 +232,7 @@ export const CCSlider = GObject.registerClass({
 }, class CCSlider extends St.BoxLayout {
     _init(title, iconName, trailingIconName = '', iconClickable = false) {
         super._init({
-            vertical: true,
+            orientation: Clutter.Orientation.VERTICAL,
             style_class: 'lintel-cc-slider',
             accessible_name: title,
             x_expand: true,
